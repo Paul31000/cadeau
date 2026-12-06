@@ -51,8 +51,7 @@
                                         
                                         {% if utilisateurOffre.achete %}
                                             <div class="hover-show">
-                                                {% include '/svgs/lock.svg.twig' %}
-                                                <div class="hover">Cet utilisateur s'est designé comme responsable du cadeau.</div>
+                                                &nbsp;(responsable).
                                             </div>
                                         {% endif %}
 
@@ -83,24 +82,23 @@
                         <li class="cadeau-link">
                             <a  href="{{ path('app_cadeau_show', {'id': cadeau.id}) }}">
                                 {{cadeau.titre}} 
-                            
+
                                 {% set somme = 0 %}
                                 {% if cadeau.prix is not null %}
-                                    &nbsp;
-                                    ({{cadeau.prix}})
-                                {% endif %}
+                                    {% for utilisateurOffre in cadeau.utilisateurOffres %}
+                                        {% set somme =  somme + utilisateurOffre.montant %}
+                                    {% endfor %}
 
-                                {% for utilisateurOffre in cadeau.utilisateurOffres %}
-                                    {% set somme =  somme + utilisateurOffre.montant %}
-                                    {% if utilisateurOffre.achete %}
-                                        <div class="hover-show">
-                                            {% include '/svgs/lock.svg.twig' %}
-                                            <div class="hover">{{utilisateurOffre.utilisateurConcerne.pseudo}} s'est designé comme responsable du cadeau.</div>
-                                        </div>
-                                    {% endif %}
-                                {% endfor %}
-                                
-                                {% if cadeau.prix is not null %}
+                                    {% for utilisateurOffre in cadeau.utilisateurOffres %}
+                                        {% if utilisateurOffre.achete and cadeau.prix <= somme %}
+                                            &nbsp;
+                                            <div class="hover-show">
+                                                {% include '/svgs/lock.svg.twig' %}
+                                                <div class="hover">{{utilisateurOffre.utilisateurConcerne.pseudo}} s'est designé comme responsable du cadeau. Et le cadeau est financé.</div>
+                                            </div>
+                                        {% endif %}
+                                    {% endfor %}
+
                                     &nbsp;
                                     {% set pct = somme / cadeau.prix  %}
                                     {% if pct > 0 and pct < 0.08 %}
@@ -136,10 +134,10 @@
                                     {% elseif pct > 0.86 and pct < 0.94 %}
                                         <img class="cotise-svg" src="{{ asset('build/images/11n.png') }}" alt="cotise 11/12">
                                         <img class="cotise-svg-hover" src="{{ asset('build/images/11.png') }}" alt="cotise 11/12">
-                                    {% elseif pct > 0.94 %}
+                                    {% elseif pct > 0.94 and pct < 0.99 %}
                                         <img class="cotise-svg" src="{{ asset('build/images/12n.png') }}" alt="cotise 12/12">
                                         <img class="cotise-svg-hover" src="{{ asset('build/images/12.png') }}" alt="cotise 12/12">
-                                    {% endif %}                                               
+                                    {% endif %}                                           
                                 {% endif %}
                             </a>
                         </li>

@@ -21,38 +21,46 @@
             <div class="row">
                 <div class="col-xl-3"></div>
                 <div class="col-12 col-xl-3 menu-gauche">
-                    <div class="sub-menu-el">
-                        <div class="flocon-menu">
-                            {% include '/svgs/304509.svg.twig' %}
-                        </div>
-                        {% if is_granted('IS_AUTHENTICATED_FULLY') %} 
-                            <div>
-                                {{ render(controller('App\\Controller\\IndexController::menu')) }} 
+                    <div class="row">
+                        <div class="col-12 col-sm-2">  
+                            <div class="flocon-menu">
+                                {% include '/svgs/304509.svg.twig' %}
                             </div>
-                        {% else %} 
-                        <nav>
-                            <ul class="d-flex flex-column">
-                                <li class="liste">
-                                Menu:
-                                <ul>
-                                        <li class="sous">
-                                            <a class="user-link" href="{{ path('app_login') }}" class="mx-4">S'authentifier</a>
+                        </div>
+                        <div class="col-12 col-sm-10 ">
+                            <div class="sub-menu-el">
+                                {% if is_granted('IS_AUTHENTICATED_FULLY') %} 
+                                    <div>
+                                        {{ render(controller('App\\Controller\\IndexController::menu')) }} 
+                                    </div>
+                                {% else %} 
+                                <nav>
+                                    <ul class="d-flex flex-column">
+                                        <li class="liste">
+                                        Menu:
+                                        <ul>
+                                                <li class="sous">
+                                                    <a class="user-link" href="{{ path('app_login') }}" class="mx-4">S'authentifier</a>
+                                                </li>
+                                                <li class="sous">
+                                                    <a class="user-link" href="{{ path('app_user_new') }}" class="mx-4">Créez votre compte</a>
+                                                </li>
+                                                <li class="sous">
+                                                    <a class="user-link" href="{{ path('app_forgot_password_request') }}" class="mx-4">Réinitialiser le mot de passe</a>
+                                                </li>
+                                                <li class="sous">
+                                                    <a class="user-link" href="{{ path('presentation') }}" class="mx-4">Présentation du site</a>
+                                                </li>
+                                        </ul>
                                         </li>
-                                        <li class="sous">
-                                            <a class="user-link" href="{{ path('app_user_new') }}" class="mx-4">Créez votre compte</a>
-                                        </li>
-                                        <li class="sous">
-                                            <a class="user-link" href="{{ path('app_forgot_password_request') }}" class="mx-4">Réinitialiser le mot de passe</a>
-                                        </li>
-                                        <li class="sous">
-                                            <a class="user-link" href="{{ path('presentation') }}" class="mx-4">Présentation du site</a>
-                                        </li>
-                                </ul>
-                                </li>
-                            </ul>
-                        </nav>
-                        {% endif %}
+                                    </ul>
+                                </nav>
+                                {% endif %}
+                            </div>
+                        </div>
                     </div>
+                    
+                    
                 </div>
                 <div class="col-12 page-border"></div>
                 <div class="col-12 col-xl-9 page-contenu position-relative">

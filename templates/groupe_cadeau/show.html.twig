@@ -8,19 +8,20 @@
 
     <div class="container">
         <div class="row g-3">
-            <div class="col-12 col-xl-12 d-flex justify-content-between p-3"> 
+            <div class="col-12 col-xl-4 d-flex justify-content-between p-3"> 
                 <h1>Groupe cadeau {{ groupe_cadeau.nomGroupe }}</h1>
-                <div class="d-flex">
+            </div>
+            <div class="col-12 col-xl-4 ">
                     <form class="pt-3 me-2" 
                         action="{{ url('app_liste_cadeau_new', {'id': groupe_cadeau.id}) }}" method="post">
                         <input  type="hidden" name="token" value="{{ csrf_token('app_liste_cadeau_new') }}"/>
                         <button class="" type="submit">Créer ou éditer ma liste de cadeaux</button>
                     </form>
-                    <a class="button-link mt-3" href="{{ path('app_groupe_cadeau_edit', {'id': groupe_cadeau.id}) }}">Modifier le groupe</a>
-                </div>
-
+                    
             </div>
-
+            <div class="col-12 col-xl-4">   
+                <a class="button-link mt-3" href="{{ path('app_groupe_cadeau_edit', {'id': groupe_cadeau.id}) }}">Modifier le groupe</a>
+            </div>
             
             {% if groupe_cadeau is not null %}
                 {% for listeCadeaux in groupe_cadeau.listeCadeaux %}
@@ -33,18 +34,23 @@
                                     <li class="cadeau-link">
                                         <a  href="{{ path('app_cadeau_show', {'id': cadeau.id}) }}">
                                             {{cadeau.titre}} 
+
                                             {% set somme = 0 %}
-                                            {% for utilisateurOffre in cadeau.utilisateurOffres %}
-                                                {% set somme =  somme + utilisateurOffre.montant %}
-                                                {% if utilisateurOffre.achete %}
-                                                    &nbsp;
-                                                    <div class="hover-show">
-                                                        {% include '/svgs/lock.svg.twig' %}
-                                                        <div class="hover">{{utilisateurOffre.utilisateurConcerne.pseudo}} s'est designé comme responsable du cadeau.</div>
-                                                    </div>
-                                                {% endif %}
-                                            {% endfor %}
                                             {% if cadeau.prix is not null %}
+                                                {% for utilisateurOffre in cadeau.utilisateurOffres %}
+                                                    {% set somme =  somme + utilisateurOffre.montant %}
+                                                {% endfor %}
+
+                                                {% for utilisateurOffre in cadeau.utilisateurOffres %}
+                                                    {% if utilisateurOffre.achete and cadeau.prix <= somme %}
+                                                        &nbsp;
+                                                        <div class="hover-show">
+                                                            {% include '/svgs/lock.svg.twig' %}
+                                                            <div class="hover">{{utilisateurOffre.utilisateurConcerne.pseudo}} s'est designé comme responsable du cadeau.  Et le cadeau est financé.</div>
+                                                        </div>
+                                                    {% endif %}
+                                                {% endfor %}
+
                                                 &nbsp;
                                                 {% set pct = somme / cadeau.prix  %}
                                                 {% if pct > 0 and pct < 0.08 %}
@@ -80,10 +86,10 @@
                                                 {% elseif pct > 0.86 and pct < 0.94 %}
                                                     <img class="cotise-svg" src="{{ asset('build/images/11n.png') }}" alt="cotise 11/12">
                                                     <img class="cotise-svg-hover" src="{{ asset('build/images/11.png') }}" alt="cotise 11/12">
-                                                {% elseif pct > 0.94 %}
+                                                {% elseif pct > 0.94 and pct < 0.99 %}
                                                     <img class="cotise-svg" src="{{ asset('build/images/12n.png') }}" alt="cotise 12/12">
                                                     <img class="cotise-svg-hover" src="{{ asset('build/images/12.png') }}" alt="cotise 12/12">
-                                                {% endif %}                                               
+                                                {% endif %}                                           
                                             {% endif %}
                                         </a>
                                     </li>

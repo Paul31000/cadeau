@@ -7,5 +7,5 @@
         Si un compte avec le mail précisé existe vous y recevrez un jeton de modification de mot de passe.
         Ce lien expirera {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}.
     </p>
-    <p>Si vous n'avez rien reçu regardez dans votre courrier indésirable. <a href="{{ path('app_forgot_password_request') }}">Essayer encore</a>.</p>
+    <p>Si vous n'avez rien reçu regardez dans votre courrier indésirable. <a class="user-link" href="{{ path('app_forgot_password_request') }}">Essayer encore</a>.</p>
 {% endblock %}

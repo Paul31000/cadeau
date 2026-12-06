@@ -29,7 +29,8 @@ class CadeauType extends AbstractType
                                     "maxMessage"=>"Le texte ne peut pas excéder {{ limit }} caractères."
                                 ])],
                             ])
-            ->add('url_recomendee', UrlType::class, ['label' => 'Adresse du site ou vous avez vu un modèle:'])
+            ->add('prix')
+            ->add('url_recomendee', UrlType::class, ['required' => false,'label' => 'Adresse du site ou vous avez vu un modèle:'])
             ->add('taille')
         ;
     }
