@@ -126,7 +126,7 @@ body {
         font-family: "Shafarik", serif;
         font-weight: 400;
         font-style: normal;
-        color:#44000A;
+        color:#000000;
         text-decoration:underline;
     }
 }
@@ -155,7 +155,7 @@ img.cotise-svg{
     font-weight: 400;
     font-size: 2rem;
     font-style: normal;
-    color:#44000A;
+    color:#000000;
   }
 
   p{
@@ -181,7 +181,7 @@ img.cotise-svg{
     font-weight: 500;
     font-size: 1.8rem;
     font-style: normal;
-    color:#44000A;
+    color:#000000;
     /* @media screen and (min-width: 0px) and (max-width: 400px){
       font-size: 2.8rem;
     } */
@@ -202,14 +202,14 @@ img.cotise-svg{
     font-weight: 400;
     font-size: 1.6rem;
     font-style: normal;
-    color:#44000A;
+    color:#000000;
     /* @media screen and (min-width: 0px) and (max-width: 400px){
       font-size: 2.6rem;
     } */
   }
 
   ul{
-    color:#44000A;
+    color:#000000;
 
     li::before {
       content: url('../images/flocon-colore.svg');
@@ -256,11 +256,11 @@ img.cotise-svg{
   }
 
   a.user-link:hover{
-    color:#a7ffaa;
+    color:white;
     background-color: #DD2255;
     transition: 200ms;
     svg{
-      fill:#a7ffaa;
+      fill:white;
     }
   }
 
@@ -299,28 +299,28 @@ img.cotise-svg{
   }
 
   li.cadeau-link:hover > a{
-    color:#a7ffaa;
+    color:white;
     background-color: #DD2255;
     transition: 200ms;
     svg{
-      fill:#a7ffaa;
+      fill:white;
     }
   }
 
   button:hover{
-    color:#a7ffaa;
+    color:white;
     background-color: #DD2255;
     border-radius: 500px;
     transition: 200ms;
     font-weight:500;
     svg{
-      fill:#a7ffaa;
+      fill:white;
     }
   }
 
   button:active{
     background-color: #DD2255!important; 
-    color: #a7ffaa!important;
+    color: white!important;
   }
 
   button{
@@ -356,7 +356,7 @@ img.cotise-svg{
 
   .button-link:hover{
     background-color: #DD2255; 
-    color:#a7ffaa;
+    color:white;
   }
 
   .petit{
