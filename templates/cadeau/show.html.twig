@@ -7,10 +7,7 @@
         <div class="row">
             <div class="col-12 col-sm-9 p-3">
                 <h1>Cadeau</h1>
-
-                {# TODO dissocier pere noel de anniversaire #}
-                <p>
-                
+                <p>               
                     Cher père noël, je souhaite un/une <strong>{{ cadeau.titre }}</strong>.&nbsp;
                     <br>
                     {% if cadeau.urlRecomendee is not null %}
@@ -34,8 +31,7 @@
                     <h2 class='pt-5'>Commentaires:</h2>
                     <div class="ps-1">
                         {{ render(controller('App\\Controller\\MessageController::index', {'idEntiteeLiee':cadeau.id, 'entiteeLiee':'cadeau'})) }} 
-
-                        
+     
                         <h3 class='pt-3'>Je poste un commentaire:</h3>
                         {{ render(controller('App\\Controller\\MessageController::new', {'idEntiteeLiee':cadeau.id, 'entiteeLiee':'cadeau'})) }} 
                     </div>
