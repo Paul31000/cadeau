@@ -139,6 +139,13 @@ body {
   pointer-events: none;
 }
 
+img.cotise-svg{
+  display: block;
+  margin-top: 6px;
+  width:20px;
+  height:20px;
+}
+
 .page-contenu{
   z-index: 5;
   background-color: white;
@@ -273,12 +280,7 @@ body {
     border: dashed 1px #d5a9b5;
   }
 
-  li.cadeau-link > a > img.cotise-svg{
-    display: block;
-    margin-top: 6px;
-    width:20px;
-    height:20px;
-  }
+
 
   li.cadeau-link:hover > a > img.cotise-svg{
     display: none;

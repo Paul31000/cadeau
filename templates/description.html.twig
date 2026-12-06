@@ -1,6 +1,5 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Créez votre compte{% endblock %}
 
 {% block body %}  
     
@@ -48,18 +47,17 @@
     <br><br>
 
     <p>Ce symbole {% include '/svgs/lock.svg.twig' %} veut dire qu'une personne du groupe s'est proposée d'acheter le cadeau.</p>
-     <p>Ce symbole 
-     <img class="cotise-svg" src="{{ asset('build/images/1.svg') }}" alt="cotise 1/12">
-    <img class="cotise-svg" src="{{ asset('build/images/2.svg') }}" alt="cotise 2/12">
-    <img class="cotise-svg" src="{{ asset('build/images/4.svg') }}" alt="cotise 4/12">
-    <img class="cotise-svg" src="{{ asset('build/images/6.svg') }}" alt="cotise 6/12">
-    <img class="cotise-svg" src="{{ asset('build/images/8.svg') }}" alt="cotise 8/12">
-    <img class="cotise-svg" src="{{ asset('build/images/10.svg') }}" alt="cotise 10/12">
-    <img class="cotise-svg" src="{{ asset('build/images/12.svg') }}" alt="cotise 12/12">
-    indique la part du cadeau qui est financée.</p>
+     <p>Ce symbole indique la part du cadeau qui est financée.</p>
+        <div class="d-flex">
+     <img class="cotise-svg" src="{{ asset('build/images/1.png') }}" alt="cotise 1/12">
+    <img class="cotise-svg" src="{{ asset('build/images/2.png') }}" alt="cotise 2/12">
+    <img class="cotise-svg" src="{{ asset('build/images/4.png') }}" alt="cotise 4/12">
+    <img class="cotise-svg" src="{{ asset('build/images/6.png') }}" alt="cotise 6/12">
+    <img class="cotise-svg" src="{{ asset('build/images/8.png') }}" alt="cotise 8/12">
+    <img class="cotise-svg" src="{{ asset('build/images/10.png') }}" alt="cotise 10/12">
+    <img class="cotise-svg" src="{{ asset('build/images/12.png') }}" alt="cotise 12/12">
+    </div>
               <br>                      
-
-
 
     <h3 class='titre_image'>La vue cadeau (haut de page) pour les interactions autour d'un cadeau: </h3>
     <p>On peut poster des messages qui portent sur le cadeau.
